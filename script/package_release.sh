@@ -10,7 +10,9 @@ trap 'rm -rf "$WORK_DIR"' EXIT
 STAGED_ARCHIVE="$WORK_DIR/$(basename "$ARCHIVE")"
 
 plutil -lint "$APP_BUNDLE/Contents/Info.plist"
-lipo -verify_arch arm64 x86_64 "$APP_BUNDLE/Contents/MacOS/macRecorder"
+for architecture in arm64 x86_64; do
+  lipo -verify_arch "$architecture" "$APP_BUNDLE/Contents/MacOS/macRecorder"
+done
 
 codesign --force --options runtime --timestamp \
   --entitlements "$ROOT_DIR/Support/Release.entitlements" \
