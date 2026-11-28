@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 
 struct ContentView: View {
@@ -43,7 +44,7 @@ private struct HeaderView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("macRecorder")
                     .font(.system(size: 22, weight: .semibold, design: .rounded))
-                Text("Wide camera capture for the work before editing")
+                Text("Camera recorder for Mac")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
             }

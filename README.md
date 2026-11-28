@@ -1,23 +1,23 @@
-# macRecorder
+<p align="center"><img src="docs/images/icon.png" width="112" alt="macRecorder app icon"></p>
 
-macRecorder records video from a Mac camera, an external camera, or an iPhone available through Continuity Camera. Choose a microphone, portrait or landscape framing, and a resolution your camera supports. Recordings are saved as MP4 files in `Movies/macRecorder`.
+<h1 align="center">macRecorder</h1>
 
-## Install
+<p align="center"><strong>A simple camera recorder for Mac.</strong></p>
 
-Download `macRecorder-1.0.0-macOS.zip` from [Releases](https://github.com/thiernoyunus/macRecorder/releases), unzip it, and move `macRecorder.app` to Applications. On first use, allow access to the camera and microphone when macOS asks.
+<p align="center"><a href="https://github.com/thiernoyunus/macRecorder/releases/latest">Download for Mac</a> · macOS 13 or later</p>
 
-Requires macOS 13 or later. The download includes builds for Apple silicon and Intel Macs.
+![macRecorder in landscape with an example camera feed and the record controls below](docs/images/landscape.jpg)
 
-## Build from source
+## Set up your shot
 
-With Xcode installed, run `./script/build_and_run.sh` to build and open the app. Run `swift test` to check the capture settings.
+Use your Mac camera, a webcam, or your iPhone. Pick the microphone you want, zoom in if you need to, and hit **Start recording**. Your videos are saved in **Movies → macRecorder**.
 
-To build a download, use your Developer ID Application certificate and Apple notarization profile:
+## Shoot wide or vertical
 
-```sh
-CODESIGN_IDENTITY="Developer ID Application: …" \
-NOTARY_PROFILE="your-notary-profile" \
-  ./script/build_and_run.sh --package
-```
+Go wide for a tutorial or switch to portrait for a short video. You can see the framing before you record.
 
-The ZIP is written to `dist/`. For a local signed ZIP, omit `NOTARY_PROFILE`. For distribution, set it so the script submits the app to Apple and verifies the approval before producing the ZIP.
+<p align="center"><img src="docs/images/portrait.jpg" width="650" alt="macRecorder in portrait with an example camera feed"></p>
+
+## Get started
+
+[Download the ZIP](https://github.com/thiernoyunus/macRecorder/releases/latest), unzip it, and move **macRecorder** to **Applications**. The first time you open it, allow camera and microphone access when macOS asks.

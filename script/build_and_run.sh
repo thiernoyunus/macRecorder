@@ -5,7 +5,7 @@ MODE="${1:-run}"
 APP_NAME="macRecorder"
 BUNDLE_ID="com.thiernodiallo.macRecorder"
 MIN_SYSTEM_VERSION="13.0"
-VERSION="1.0.0"
+VERSION="1.0.1"
 BUILD_FLAGS=()
 if [[ "$MODE" == "--package" ]]; then
   BUILD_FLAGS=(-c release --arch arm64 --arch x86_64)
@@ -27,7 +27,8 @@ swift build ${BUILD_FLAGS[@]+"${BUILD_FLAGS[@]}"}
 BUILD_BINARY="$(swift build ${BUILD_FLAGS[@]+"${BUILD_FLAGS[@]}"} --show-bin-path)/$APP_NAME"
 
 rm -rf "$APP_BUNDLE"
-mkdir -p "$APP_MACOS"
+mkdir -p "$APP_MACOS" "$APP_CONTENTS/Resources"
+cp "$ROOT_DIR/Support/macRecorder.icns" "$APP_CONTENTS/Resources/"
 cp "$BUILD_BINARY" "$APP_BINARY"
 chmod +x "$APP_BINARY"
 
@@ -42,6 +43,8 @@ cat >"$INFO_PLIST" <<PLIST
   <string>$BUNDLE_ID</string>
   <key>CFBundleName</key>
   <string>$APP_NAME</string>
+  <key>CFBundleIconFile</key>
+  <string>macRecorder.icns</string>
   <key>CFBundleDisplayName</key>
   <string>macRecorder</string>
   <key>CFBundlePackageType</key>

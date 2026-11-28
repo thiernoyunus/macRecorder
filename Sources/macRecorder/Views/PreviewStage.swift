@@ -5,7 +5,12 @@ struct PreviewStage: View {
 
     var body: some View {
         ZStack {
-            Color.black
+            RadialGradient(
+                colors: [Color(red: 0.08, green: 0.17, blue: 0.17), Color(white: 0.04)],
+                center: .center,
+                startRadius: 0,
+                endRadius: 400
+            )
 
             if camera.hasCameraPermission && camera.isSessionRunning {
                 CameraPreview(camera: camera)
@@ -23,7 +28,7 @@ struct PreviewStage: View {
                 PreviewMessage(
                     symbol: "camera.metering.unknown",
                     title: camera.availableCameras.isEmpty ? "Connect a camera" : "Starting preview…",
-                    detail: camera.availableCameras.isEmpty ? "Plug in the Logitech BRIO or choose another camera." : "The camera will appear here when it is ready."
+                    detail: camera.availableCameras.isEmpty ? "Connect a camera or choose one from the camera menu." : "The camera will appear here when it is ready."
                 )
             }
 

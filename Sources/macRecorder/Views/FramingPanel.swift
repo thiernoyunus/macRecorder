@@ -62,10 +62,10 @@ struct FramingPanel: View {
             .tint(AppTheme.accent)
 
             VStack(alignment: .leading, spacing: 7) {
-                Label("Native capture", systemImage: "sparkles")
+                Label("Framing", systemImage: "viewfinder")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(AppTheme.accent)
-                Text("1.0x keeps the full Logitech view. Higher values crop the live 4K frame and carry through to the recording.")
+                Text("Use 1.0x for the widest view. Zoom in to tighten the shot in your preview and recording.")
                     .font(.system(size: 10))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
